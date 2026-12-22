@@ -1,0 +1,125 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "doctor": "AI Doctor",
+    "weather": "Weather",
+    "library": "Plant Library",
+    "analytics": "Analytics",
+    "addPlant": "Add Plant"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "search": "Search",
+    "submit": "Submit",
+    "back": "Back",
+    "viewAll": "View All",
+    "noData": "No data available",
+    "retry": "Retry",
+    "close": "Close",
+    "update": "Update"
+  },
+  "dashboard": {
+    "title": "Plant Care Hub",
+    "subtitle": "Your AI-powered plant companion",
+    "totalPlants": "Total Plants",
+    "avgHealth": "Avg. Health Score",
+    "myPlants": "My Plants",
+    "healthScore": "Health Score",
+    "status": "Status",
+    "waterLevel": "Water Level",
+    "sunlight": "Sunlight",
+    "notes": "Notes",
+    "addFirstPlant": "Add your first plant to get started!",
+    "updateHealth": "Update Health"
+  },
+  "health": {
+    "good": "Good",
+    "moderate": "Moderate",
+    "poor": "Poor",
+    "score": "Health Score"
+  },
+  "addPlant": {
+    "title": "Add New Plant",
+    "name": "Plant Name",
+    "species": "Species",
+    "waterLevel": "Water Level (%)",
+    "sunlight": "Sunlight (%)",
+    "imageUrl": "Image URL (optional)",
+    "notes": "Notes (optional)",
+    "namePlaceholder": "e.g. My Tulsi",
+    "speciesPlaceholder": "e.g. Ocimum tenuiflorum",
+    "notesPlaceholder": "Any special care notes...",
+    "success": "Plant added successfully!",
+    "error": "Failed to add plant"
+  },
+  "doctor": {
+    "title": "AI Plant Doctor",
+    "subtitle": "Upload a photo of your plant to diagnose diseases",
+    "dropzone": "Drag & drop an image here",
+    "orClick": "or click to browse",
+    "supported": "Supports JPG, PNG, WEBP up to 5MB",
+    "diagnose": "Diagnose Plant",
+    "diagnosing": "Analysing...",
+    "disease": "Detected Condition",
+    "confidence": "Confidence",
+    "treatment": "Treatment Steps",
+    "mockNote": "Running in demo mode — connect an ML API for real diagnosis",
+    "uploadFirst": "Please upload an image first",
+    "selectImage": "Select Image"
+  },
+  "weather": {
+    "title": "Weather-Based Care",
+    "subtitle": "Get personalised plant care advice based on current weather",
+    "searchCity": "Enter city name...",
+    "getAdvice": "Get Advice",
+    "temperature": "Temperature",
+    "humidity": "Humidity",
+    "wind": "Wind Speed",
+    "careAdvice": "Care Advice",
+    "tips": "Tips",
+    "mockNote": "Demo mode — add OpenWeather API key for live data",
+    "fetchingLocation": "Fetching your location..."
+  },
+  "library": {
+    "title": "Plant Library",
+    "subtitle": "Discover and learn about thousands of plants",
+    "searchPlaceholder": "Search plants...",
+    "watering": "Watering",
+    "sunlight": "Sunlight",
+    "cycle": "Cycle",
+    "family": "Family",
+    "noResults": "No plants found. Try a different search.",
+    "mockNote": "Demo mode — add Perenual API key for real plant data"
+  },
+  "analytics": {
+    "title": "Analytics Dashboard",
+    "subtitle": "Track your plants' health over time",
+    "healthTrend": "Health Trend",
+    "plantScores": "Plant Scores",
+    "totalPlants": "Total Plants",
+    "avgHealth": "Average Health",
+    "healthy": "Healthy",
+    "moderate": "Moderate",
+    "poor": "Poor",
+    "noHistory": "No history data yet. Update plant health to see trends."
+  },
+  "chatbot": {
+    "title": "Plant Assistant",
+    "placeholder": "Ask about your plants...",
+    "greeting": "Hello! 🌿 I'm your plant care assistant. Ask me about watering, diseases, sunlight, and more!",
+    "send": "Send",
+    "thinking": "Thinking...",
+    "suggestions": ["Yellow leaves?", "How to water?", "Root rot help", "Sunlight tips"]
+  },
+  "language": {
+    "select": "Language",
+    "en": "English",
+    "hi": "हिंदी",
+    "te": "తెలుగు"
+  }
+}

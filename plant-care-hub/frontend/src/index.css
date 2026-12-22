@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    /* Fallback color while image loads */
+    background-color: #0d2117;
+  }
+
+  h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; }
+
+  /* Full-page nature background */
+  #root {
+    min-height: 100vh;
+    background-image: url('https://images.unsplash.com/photo-1518495973542-4542c06a5843?w=1920&q=80&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative;
+    /* Ensure text is always readable */
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  /* Dark overlay — stronger for readability */
+  #root::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(2, 40, 24, 0.80) 0%,
+      rgba(4, 68, 48, 0.68) 50%,
+      rgba(1, 28, 18, 0.82) 100%
+    );
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* All positioned UI layers above overlay */
+  nav, main, footer,
+  .z-40, .z-50, .z-\[100\],
+  [class*="fixed"] { position: relative; z-index: 1; }
+}
+
+@layer components {
+
+  /* ── Glassmorphism card ─────────────── */
+  .card {
+    @apply rounded-2xl p-6;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+    /* Ensure card text is readable */
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  /* ── Solid white card (modals, auth) ── */
+  .card-solid {
+    @apply bg-white rounded-2xl shadow-md border border-stone-100 p-6;
+    color: #1c1917;
+  }
+
+  /* ── Glassmorphism navbar ───────────── */
+  nav {
+    background: rgba(255, 255, 255, 0.90) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.45) !important;
+    /* Nav text must be dark (light bg) */
+    color: #1c1917 !important;
+  }
+
+  /* ── Buttons ────────────────────────── */
+  .btn-primary {
+    @apply bg-emerald-700 text-white px-5 py-2.5 rounded-xl font-medium
+           hover:bg-emerald-800 active:scale-95 transition-all duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply px-5 py-2.5 rounded-xl font-medium active:scale-95 transition-all duration-150;
+    background: rgba(255, 255, 255, 0.20);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    color: rgba(255, 255, 255, 0.90);
+  }
+
+  /* Solid secondary for modals (white bg context) */
+  .btn-secondary-solid {
+    @apply px-5 py-2.5 rounded-xl font-medium active:scale-95 transition-all duration-150
+           bg-stone-100 text-stone-700 hover:bg-stone-200 border border-stone-200;
+  }
+
+  .btn-danger {
+    @apply bg-red-50 text-red-700 px-4 py-2 rounded-lg font-medium text-sm
+           hover:bg-red-100 active:scale-95 transition-all duration-150 border border-red-100;
+  }
+
+  /* ── Form inputs ────────────────────── */
+  /* Used inside modals (white bg) */
+  .input {
+    @apply w-full border border-stone-200 rounded-xl px-4 py-2.5 text-sm
+           focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-transparent
+           bg-white placeholder-stone-400 transition-all;
+    color: #1c1917;
+  }
+
+  /* ── Badge ─────────────────────────── */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border;
+  }
+
+  /* ── Plant glass card ───────────────── */
+  .plant-card-glass {
+    background: rgba(255, 255, 255, 0.13);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: 1rem;
+    padding: 1.25rem;
+    transition: all 0.2s ease;
+    color: rgba(255, 255, 255, 0.92);
+  }
+  .plant-card-glass:hover {
+    background: rgba(255, 255, 255, 0.20);
+    border-color: rgba(255, 255, 255, 0.38);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+    transform: translateY(-2px);
+  }
+
+  /* ── Section heading on glass ────────── */
+  .section-heading {
+    @apply font-display text-xl font-semibold mb-4;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.40);
+  }
+}
+
+/* ── Scrollbar ──────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.40); }
+
+/* ── Animations ─────────────────────────── */
+@keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes float   { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+.animate-fade-in  { animation: fadeIn  0.40s ease-out; }
+.animate-slide-up { animation: slideUp 0.35s ease-out; }
+.animate-float    { animation: float 6s ease-in-out infinite; }
+.animate-pulse-slow { animation: pulse 3s cubic-bezier(0.4,0,0.6,1) infinite; }
+
+/* ── Drag-drop dropzone active ──────────── */
+.dropzone-active {
+  border-color: #10b981 !important;
+  background: rgba(16, 185, 129, 0.10) !important;
+  transform: scale(1.01);
+}
+
+/* ── Auth page ──────────────────────────── */
+.auth-bg {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+/* ── Notification badge text contrast ───── */
+.notif-badge-red {
+  background: rgba(239, 68, 68, 0.25);
+  color: #fca5a5;
+}
+
+/* ── Range slider accent for glass context  */
+input[type="range"] { accent-color: #10b981; }
